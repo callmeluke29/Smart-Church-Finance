@@ -1,0 +1,72 @@
+[
+    {
+        "id": 1,
+        "first_name": null,
+        "email": "admin@church.com",
+        "role": "admin",
+        "status": "active"
+    },
+    {
+        "id": 2,
+        "first_name": "Les",
+        "email": "staff@church.com",
+        "role": "staff",
+        "status": "active"
+    },
+    {
+        "id": 5,
+        "first_name": "Padme",
+        "email": "PadmeAmidala@placeholder.com",
+        "role": "member",
+        "status": "active"
+    },
+    {
+        "id": 6,
+        "first_name": "Padme",
+        "email": "padme.amidala.1@icc.church",
+        "role": "member",
+        "status": "active"
+    },
+    {
+        "id": 7,
+        "first_name": "Anakin",
+        "email": "anakin.skywalker.2@icc.church",
+        "role": "member",
+        "status": "active"
+    },
+    {
+        "id": 8,
+        "first_name": "caleb josh",
+        "email": "villelacalebjosh@gmail.com",
+        "role": "member",
+        "status": "active"
+    },
+    {
+        "id": 9,
+        "first_name": "Test",
+        "email": "teststaff@church.com",
+        "role": "staff",
+        "status": "active"
+    },
+    {
+        "id": 10,
+        "first_name": "test",
+        "email": "test@gmail.com",
+        "role": "member",
+        "status": "active"
+    },
+    {
+        "id": 11,
+        "first_name": "test",
+        "email": "test123@gmail.com",
+        "role": "member",
+        "status": "active"
+    },
+    {
+        "id": 12,
+        "first_name": "test1",
+        "email": "test1234@gmail.com",
+        "role": "member",
+        "status": "duplicate"
+    }
+]

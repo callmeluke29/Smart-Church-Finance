@@ -1,0 +1,307 @@
+/* ==========================================================================
+   NATIVE APK / PWA PURE MOBILE GLASSMORPHISM (MEMBER VIEW)
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary: #6366f1;
+    --primary-light: #818cf8;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --bg-dark: #070b14;
+    --glass-bg: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-blur: blur(25px);
+    --text-white: #f8fafc;
+    --text-dim: #94a3b8;
+    --nav-height: 80px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-white);
+    overflow-x: hidden;
+    padding-bottom: var(--nav-height); /* Space for bottom nav */
+}
+
+/* Background Animation Logic */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: 
+        radial-gradient(circle at 80% 20%, rgba(99, 102, 241, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 20% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 40%);
+    z-index: -1;
+}
+
+/* Scroll Hide for Clean UI */
+::-webkit-scrollbar { display: none; }
+
+/* Dashboard Header (Mobile APK Style) */
+.app-header {
+    padding: 24px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(7, 11, 20, 0.6);
+    backdrop-filter: blur(15px);
+}
+
+.logo-text { font-size: 1.5rem; font-weight: 800; background: linear-gradient(135deg, white 0%, #94a3b8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* Native Search Bar */
+.search-wrapper {
+    padding: 0 20px 20px 20px;
+}
+.search-bar {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    padding: 14px 20px 14px 50px;
+    color: white;
+    width: 100%;
+    outline: none;
+    font-size: 0.95rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'%3E%3C/circle%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'%3E%3C/line%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 18px center;
+}
+
+/* Category Capsules (Horizontal Scroll) */
+.categories-row {
+    display: flex;
+    gap: 12px;
+    padding: 0 20px 24px 20px;
+    overflow-x: auto;
+}
+.category-pill {
+    white-space: nowrap;
+    padding: 10px 20px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-dim);
+    transition: 0.3s;
+}
+.category-pill.active {
+    background: var(--primary);
+    border-color: var(--primary-light);
+    color: white;
+    box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4);
+}
+
+/* Native Product Cards */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding: 0 20px 20px 20px;
+}
+
+.product-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 12px;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.product-card:active { transform: scale(0.95); }
+
+.product-img {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.05);
+    display: flex;
+    align-items: center; justify-content: center;
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-badge {
+    position: absolute; top: 10px; right: 10px;
+    background: var(--danger);
+    color: white; font-size: 0.65rem; font-weight: 700;
+    padding: 4px 8px; border-radius: 8px;
+}
+
+.product-info h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; }
+.product-info p { font-size: 0.75rem; color: var(--text-dim); margin-bottom: 8px; }
+.product-price { font-size: 1.1rem; font-weight: 700; color: var(--primary-light); }
+
+.btn-add {
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px;
+    background: rgba(255,255,255,0.08);
+    border: none;
+    border-radius: 14px;
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Bottom Navigation (Native APK Look) */
+.bottom-nav {
+    position: fixed;
+    bottom: 0; left: 0; width: 100%;
+    height: var(--nav-height);
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(30px);
+    border-top: 1px solid var(--glass-border);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 2000;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: var(--text-dim);
+    text-decoration: none;
+    width: 20%;
+}
+
+.nav-item.active { color: var(--primary-light); }
+.nav-item i { font-size: 1.4rem; }
+.nav-item span { font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* FAB (Floating Action Button) for Search/Cart in APKs */
+.cart-fab {
+    position: fixed;
+    bottom: 100px; right: 20px;
+    width: 60px; height: 60px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 25px rgba(99, 102, 241, 0.5);
+    z-index: 1500;
+}
+.cart-count {
+    position: absolute; top: 0; right: 0;
+    background: var(--danger); color: white;
+    width: 20px; height: 20px; border-radius: 50%;
+    font-size: 0.7rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+}
+
+/* Animations */
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.animate-up { animation: fadeInUp 0.5s ease forwards; }
+
+/* ==========================================================================
+   PROFILE & ACCOUNT UI
+   ========================================================================== */
+.profile-card {
+    padding: 60px 20px 40px 20px;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(99, 102, 241, 0.15) 0%, transparent 100%);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.profile-img-container {
+    width: 120px; height: 120px;
+    margin: 0 auto 24px auto;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+}
+
+.profile-img-glow {
+    position: absolute; inset: -5px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    border-radius: 50%; opacity: 0.4; filter: blur(10px);
+    animation: glowPulse 3s infinite ease-in-out;
+}
+
+.profile-img {
+    width: 100px; height: 100px; border-radius: 50%;
+    border: 3px solid white;
+    background: var(--bg-dark);
+    position: relative; z-index: 10;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+}
+
+.profile-img img { width: 100%; height: 100%; object-fit: cover; }
+
+.edit-badge {
+    position: absolute; bottom: 8px; right: 8px;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--primary); color: white;
+    display: flex; align-items: center; justify-content: center;
+    border: 3px solid var(--bg-dark);
+    z-index: 20;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+@keyframes glowPulse { 0%, 100% { opacity: 0.3; transform: scale(1); } 50% { opacity: 0.6; transform: scale(1.1); } }
+
+/* Stats Bar */
+.stats-row {
+    display: flex; gap: 16px; padding: 24px 20px;
+}
+.stat-item {
+    flex: 1; padding: 16px;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    text-align: center;
+}
+.stat-item p { font-size: 0.65rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+.stat-item h4 { font-size: 1.2rem; font-weight: 700; }
+
+/* Native Menu List */
+.menu-list { padding: 0 20px 40px 20px; }
+.menu-item {
+    display: flex; align-items: center; gap: 16px;
+    padding: 18px 20px;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: 22px;
+    margin-bottom: 12px;
+    text-decoration: none;
+    color: white;
+    transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.menu-item:active { transform: scale(0.96); background: rgba(255,255,255,0.1); }
+
+.menu-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: rgba(255,255,255,0.05);
+    display: flex; align-items: center; justify-content: center;
+}
+
+.menu-item.logout { border-color: rgba(239, 68, 68, 0.2); }
+.menu-item.logout .menu-icon { color: var(--danger); background: rgba(239, 68, 68, 0.1); }
+
+/* Centered APK Wrapper for Wide Screens */
+@media (min-width: 768px) {
+    body { background: #000; }
+    .member-app-wrapper {
+        max-width: 450px;
+        margin: 0 auto;
+        background: var(--bg-dark);
+        min-height: 100vh;
+        position: relative;
+        box-shadow: 0 0 100px rgba(0,0,0,0.8);
+    }
+    .bottom-nav { width: 450px; left: 50%; transform: translateX(-50%); }
+}
+

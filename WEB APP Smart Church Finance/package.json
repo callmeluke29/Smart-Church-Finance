@@ -1,0 +1,14 @@
+{
+  "name": "smart-church-finance",
+  "version": "1.0.0",
+  "description": "Smart Church Finance Management System",
+  "main": "index.php",
+  "scripts": {
+    "php-server": "php -S localhost:8080",
+    "ngrok-serve": "ngrok http 8080 --host-header=localhost:8080",
+    "build": "npx concurrently \"npm run php-server\" \"npm run ngrok-serve\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

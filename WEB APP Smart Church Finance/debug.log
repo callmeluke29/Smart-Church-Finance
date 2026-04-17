@@ -1,0 +1,281 @@
+[2026-04-09 13:24:10] Login attempt for: admin@church.com
+[2026-04-09 13:24:10] Found user: ID 1 role admin
+[2026-04-09 13:24:10] Password verification failed
+[2026-04-09 13:24:14] Login attempt for: admin@church.com
+[2026-04-09 13:24:14] Found user: ID 1 role admin
+[2026-04-09 13:24:14] Password verification failed
+[2026-04-09 13:25:00] Login attempt for: admin@church.com
+[2026-04-09 13:25:00] Found user: ID 1 role admin
+[2026-04-09 13:25:00] Password verified successfully
+[2026-04-09 13:25:42] Login attempt for: staff@church.com
+[2026-04-09 13:25:42] Found user: ID 2 role staff
+[2026-04-09 13:25:42] Password verified successfully
+[2026-04-09 13:29:19] Login attempt for: staff@church.com
+[2026-04-09 13:29:19] Found user: ID 2 role staff
+[2026-04-09 13:29:19] Password verified successfully
+[2026-04-09 13:29:40] Login attempt for: staff@church.com
+[2026-04-09 13:29:40] Found user: ID 2 role staff
+[2026-04-09 13:29:40] Password verified successfully
+[2026-04-09 13:30:58] Login attempt for: staff@church.com
+[2026-04-09 13:30:58] Found user: ID 2 role staff
+[2026-04-09 13:30:58] Password verification failed
+[2026-04-09 13:32:02] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-09 13:32:02] Found user: ID 2 role staff
+[2026-04-09 13:32:02] Password verified successfully
+[2026-04-09 13:34:06] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-09 13:34:06] Found user: ID 2 role staff
+[2026-04-09 13:34:06] Password verified successfully
+[2026-04-09 13:34:15] Login attempt for: admin@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-09 13:34:15] Found user: ID 1 role admin
+[2026-04-09 13:34:15] Password verified successfully
+[2026-04-09 13:53:38] Login attempt for: admin@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-09 13:53:38] Found user: ID 1 role admin
+[2026-04-09 13:53:38] Password verified successfully
+[2026-04-09 13:55:42] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-09 13:55:42] Found user: ID 2 role staff
+[2026-04-09 13:55:42] Password verified successfully
+[2026-04-09 14:02:40] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-09 14:02:40] Found user: ID 2 role staff
+[2026-04-09 14:02:40] Password verified successfully
+[2026-04-09 14:09:04] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-09 14:09:04] Found user: ID 2 role staff
+[2026-04-09 14:09:04] Password verification failed
+[2026-04-09 14:09:07] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-09 14:09:07] Found user: ID 2 role staff
+[2026-04-09 14:09:07] Password verified successfully
+[2026-04-09 14:11:27] Login attempt for: admin@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-09 14:11:27] Found user: ID 1 role admin
+[2026-04-09 14:11:27] Password verified successfully
+[2026-04-09 14:23:51] Login attempt for: test@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-09 14:23:51] Found user: ID 10 role member
+[2026-04-09 14:23:51] Password verified successfully
+[2026-04-09 14:37:25] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-09 14:37:25] Found user: ID 2 role staff
+[2026-04-09 14:37:25] Password verified successfully
+[2026-04-09 14:38:24] Login attempt for: test@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-09 14:38:24] Found user: ID 10 role member
+[2026-04-09 14:38:24] Password verified successfully
+[2026-04-09 14:42:05] Login attempt for: test@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-09 14:42:05] Found user: ID 10 role member
+[2026-04-09 14:42:05] Password verified successfully
+[2026-04-09 14:42:07] Login attempt for: test@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-09 14:42:07] Found user: ID 10 role member
+[2026-04-09 14:42:07] Password verified successfully
+[2026-04-11 14:26:32] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-11 14:26:32] Found user: ID 2 role staff
+[2026-04-11 14:26:32] Password verification failed
+[2026-04-11 14:26:44] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-11 14:26:44] Found user: ID 2 role staff
+[2026-04-11 14:26:45] Password verified successfully
+[2026-04-11 14:27:31] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-11 14:27:31] Found user: ID 2 role staff
+[2026-04-11 14:27:31] Password verified successfully
+[2026-04-11 14:29:28] Login attempt for: member@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-11 14:29:28] No user record found
+[2026-04-11 14:30:34] Login attempt for: test123@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-11 14:30:34] Found user: ID 11 role member
+[2026-04-11 14:30:34] Password verified successfully
+[2026-04-11 14:32:31] Login attempt for: test123@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-11 14:32:31] Found user: ID 11 role member
+[2026-04-11 14:32:31] Password verified successfully
+[2026-04-11 15:45:02] Login attempt for: admin@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-11 15:45:02] Found user: ID 1 role admin
+[2026-04-11 15:45:02] Password verification failed
+[2026-04-11 15:45:06] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-11 15:45:06] Found user: ID 2 role staff
+[2026-04-11 15:45:06] Password verified successfully
+[2026-04-15 05:14:30] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 05:14:30] Found user: ID 2 role staff
+[2026-04-15 05:14:30] Password verified successfully
+[2026-04-15 05:45:17] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 05:45:17] Found user: ID 2 role staff
+[2026-04-15 05:45:17] Password verified successfully
+[2026-04-15 05:49:27] Login attempt for: test1234@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 05:49:27] Found user: ID 12 role member
+[2026-04-15 05:49:27] Login rejected: Pending approval
+[2026-04-15 05:49:35] Login attempt for: test1234@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 05:49:35] Found user: ID 12 role member
+[2026-04-15 05:49:35] Login rejected: Pending approval
+[2026-04-15 05:49:52] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 05:49:52] Found user: ID 2 role staff
+[2026-04-15 05:49:52] Password verified successfully
+[2026-04-15 05:51:35] Login attempt for: test1234@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 05:51:35] Found user: ID 12 role member
+[2026-04-15 05:51:35] Login rejected: Duplicate account
+[2026-04-15 05:51:40] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 05:51:40] Found user: ID 2 role staff
+[2026-04-15 05:51:41] Password verified successfully
+[2026-04-15 06:09:59] Login attempt for: isha@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 06:09:59] Login rejected: Pending approval
+[2026-04-15 06:10:06] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 06:10:06] Password verified successfully
+[2026-04-15 06:10:31] Login attempt for: isha@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 06:10:31] Password verified successfully
+[2026-04-15 06:13:36] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 06:13:36] Password verified successfully
+[2026-04-15 06:14:02] Login attempt for: isha123@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 06:14:02] Login rejected: Duplicate account
+[2026-04-15 06:24:05] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 06:24:05] Password verified successfully
+[2026-04-15 06:52:36] Login attempt for: isha123@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 06:52:36] Login rejected: Duplicate account
+[2026-04-15 06:52:43] Login attempt for: isha@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 06:52:43] Password verified successfully
+[2026-04-15 06:53:48] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 06:53:48] Password verified successfully
+[2026-04-15 06:59:02] Login attempt for: isha@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 06:59:02] Password verified successfully
+[2026-04-15 07:10:29] Login attempt for: isha@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 07:10:29] Password verified successfully
+[2026-04-15 07:13:42] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 07:13:42] Password verified successfully
+[2026-04-15 07:44:17] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 07:44:17] Password verified successfully
+[2026-04-15 07:45:50] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 07:45:50] Password verified successfully
+[2026-04-15 07:46:16] Login attempt for: Kobe@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 07:46:16] Password verified successfully
+[2026-04-15 07:47:04] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 07:47:04] Password verified successfully
+[2026-04-15 08:17:25] Login attempt for: isha@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 08:17:26] Password verified successfully
+[2026-04-15 08:28:47] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 08:28:47] Password verified successfully
+[2026-04-15 08:53:09] Login attempt for: isha@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 08:53:09] Password verified successfully
+[2026-04-15 08:53:19] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 08:53:19] Password verified successfully
+[2026-04-15 09:26:56] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 09:26:56] Password verified successfully
+[2026-04-15 09:27:04] Login attempt for: isha@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 09:27:04] Password verified successfully
+[2026-04-15 09:32:56] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 09:32:56] Password verified successfully
+[2026-04-15 09:33:10] Login attempt for: admin@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 09:33:10] Login verification failed
+[2026-04-15 09:33:17] Login attempt for: admin@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 09:33:17] Login verification failed
+[2026-04-15 09:33:26] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 09:33:27] Password verified successfully
+[2026-04-15 09:33:46] Login attempt for: admin@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 09:33:46] Password verified successfully
+[2026-04-15 09:35:29] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 09:35:29] Password verified successfully
+[2026-04-15 18:07:02] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 18:07:02] Password verified successfully
+[2026-04-15 18:07:25] Login attempt for: admin@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 18:07:25] Password verified successfully
+[2026-04-15 18:09:10] Login attempt for: test555@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 18:09:10] Password verified successfully
+[2026-04-15 18:12:16] Login attempt for: isha@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 18:12:16] Password verified successfully
+[2026-04-15 18:13:59] Login attempt for: Tithers@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 18:13:59] Login rejected: Pending approval
+[2026-04-15 18:14:06] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 18:14:06] Password verified successfully
+[2026-04-15 18:15:03] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 18:15:03] Password verified successfully
+[2026-04-15 18:15:23] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 18:15:23] Password verified successfully
+[2026-04-15 18:15:34] Login attempt for: test555@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 18:15:34] Password verified successfully
+[2026-04-15 18:15:45] Login attempt for: Tithers@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 18:15:45] Password verified successfully
+[2026-04-15 18:16:44] Login attempt for: admin@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 18:16:44] Password verified successfully
+[2026-04-15 18:19:15] Login attempt for: TestAdmin@gmai.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 18:19:15] Password verified successfully
+[2026-04-15 22:52:37] Login attempt for: admin@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 22:52:37] Password verified successfully
+[2026-04-15 23:36:59] Login attempt for: admin@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-15 23:36:59] Password verified successfully
+[2026-04-16 04:59:03] Login attempt for: TestAdmin@gmai.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-16 04:59:04] Password verified successfully
+[2026-04-16 14:30:17] Login attempt for: mendozajgian@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-16 14:30:17] Login verification failed
+[2026-04-16 14:30:35] Login attempt for: isha@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-16 14:30:35] Password verified successfully
+[2026-04-16 14:30:40] Login attempt for: adminchurch@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-16 14:30:40] Login verification failed
+[2026-04-16 14:32:29] Login attempt for: mendozagian@immaculada.edu.ph (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-16 14:32:29] Login verification failed
+[2026-04-16 14:32:38] Login attempt for: admin@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-16 14:32:38] Login verification failed
+[2026-04-16 14:34:47] Login attempt for: admin@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-16 14:34:47] Login verification failed
+[2026-04-16 14:38:55] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-16 14:38:55] Password verified successfully
+[2026-04-16 14:39:09] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-16 14:39:10] Password verified successfully
+[2026-04-16 14:40:19] Login attempt for: isha@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-16 14:40:19] Password verified successfully
+[2026-04-16 14:41:17] Login attempt for: mendozagian@immaculada.edu.ph (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-16 14:41:17] Login rejected: Pending approval
+[2026-04-16 14:41:49] Login attempt for: mendozagian@immaculada.edu.ph (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-16 14:41:49] Login rejected: Pending approval
+[2026-04-16 14:42:34] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-16 14:42:34] Password verified successfully
+[2026-04-16 14:42:48] Login attempt for: isha@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-16 14:42:48] Password verified successfully
+[2026-04-16 14:44:36] Login attempt for: mendozagian@immaculada.edu.ph (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-16 14:44:36] Password verified successfully
+[2026-04-16 14:45:52] Login attempt for: isha@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-16 14:45:52] Password verified successfully
+[2026-04-16 14:46:10] Login attempt for: fmcezar26@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-16 14:46:10] Password verified successfully
+[2026-04-16 14:46:27] Login attempt for: admin@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-16 14:46:27] Password verified successfully
+[2026-04-16 14:46:33] Login attempt for: admin@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-16 14:46:33] Password verified successfully
+[2026-04-16 14:46:36] Login attempt for: mendozagian@immaculada.edu.ph (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-16 14:46:36] Password verified successfully
+[2026-04-16 14:47:48] Login attempt for: delimaregine@immaculada.edu.ph (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-16 14:47:48] Login rejected: Pending approval
+[2026-04-16 14:47:51] Login attempt for: isha@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-16 14:47:51] Password verified successfully
+[2026-04-16 14:48:17] Login attempt for: delimaregine@immaculada.edu.ph (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-16 14:48:17] Login rejected: Pending approval
+[2026-04-16 14:50:32] Login attempt for: gianstaff@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-16 14:50:32] Password verified successfully
+[2026-04-16 14:51:35] Login attempt for: jinstaff@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-16 14:51:35] Password verified successfully
+[2026-04-16 14:52:00] Login attempt for: isha@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-16 14:52:00] Password verified successfully
+[2026-04-16 14:53:07] Login attempt for: francestaff@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-16 14:53:07] Password verified successfully
+[2026-04-16 14:53:47] Login attempt for: isha@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-16 14:53:47] Password verified successfully
+[2026-04-16 14:53:53] Login attempt for: test123@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-16 14:53:53] Login verification failed
+[2026-04-16 14:55:56] Login attempt for: admin@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-16 14:55:56] Password verified successfully
+[2026-04-17 01:24:51] Login attempt for: admin@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-17 01:24:51] Password verified successfully
+[2026-04-17 01:34:35] Login attempt for: admin@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-17 01:34:35] Password verified successfully
+[2026-04-17 01:36:18] Login attempt for: admin@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-17 01:36:18] Login verification failed
+[2026-04-17 01:36:39] Login attempt for: test@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-17 01:36:39] Login verification failed
+[2026-04-17 01:56:27] Login attempt for: admin@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-17 01:56:27] Password verified successfully
+[2026-04-17 01:56:35] Login attempt for: isha@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-17 01:56:35] Password verified successfully
+[2026-04-17 02:01:26] Login attempt for: isha123@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-17 02:01:26] Login verification failed
+[2026-04-17 02:01:31] Login attempt for: isha@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-17 02:01:31] Password verified successfully
+[2026-04-17 02:16:59] Login attempt for: test123@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-17 02:16:59] Login verification failed
+[2026-04-17 02:17:04] Login attempt for: Tithers@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-17 02:17:04] Password verified successfully
+[2026-04-17 02:17:11] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-17 02:17:11] Password verified successfully
+[2026-04-17 02:39:01] Login attempt for: admin@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-17 02:39:01] Password verified successfully
+[2026-04-17 15:10:59] Login attempt for: Tithers@gmail.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-17 15:10:59] Password verified successfully
+[2026-04-17 15:20:50] Login attempt for: TestAdmin@gmai.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-17 15:20:50] Password verified successfully
+[2026-04-17 15:21:33] Login attempt for: staff@church.com (DB: intelligentapp | Host: localhost | Path: E:\caleb\3rd Year BSCS Part 2\2nd Sem\CS 312 SAD\CODE NEW\WEB APP Smart Church Finance)
+[2026-04-17 15:21:33] Password verified successfully

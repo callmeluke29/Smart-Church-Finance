@@ -1,0 +1,13 @@
+.env
+vendor/
+node_modules/
+uploads/
+debug.log
+debug.json
+tmp.php
+tmp_check_db*.php
+migrate_db.php
+.gemini/
+.antigravity/
+.vscode/
+*.log
