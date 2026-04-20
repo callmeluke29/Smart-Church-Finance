@@ -134,43 +134,7 @@
     </div>
 </div>
 
-<!-- Add Expense Modal -->
-<div class="modal-overlay" id="addExpenseModal">
-    <div class="modal-content glass">
-        <div class="modal-header">
-            <h3>Record Church Expense</h3>
-            <button class="modal-close" onclick="closeModal('addExpenseModal')">
-                <i data-lucide="x"></i>
-            </button>
-        </div>
-        <form class="modal-body">
-            <div class="form-group">
-                <label>Expense Date</label>
-                <input type="date" class="input-glass" value="<?php echo date('Y-m-d'); ?>">
-            </div>
-            <div class="form-group">
-                <label>Fund Source</label>
-                <select class="input-glass">
-                    <option value="1">General Fund</option>
-                    <option value="2">Building Fund</option>
-                    <option value="3">Missions</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>Amount (₱)</label>
-                <input type="number" step="0.01" class="input-glass" placeholder="0.00">
-            </div>
-            <div class="form-group">
-                <label>Description / Purpose</label>
-                <textarea class="input-glass" style="height: 80px; resize: none;" placeholder="e.g. Utility bills, Outreach logistics..."></textarea>
-            </div>
-        </form>
-        <div class="modal-footer">
-            <button class="btn-primary" style="background: rgba(255,255,255,0.05); color: var(--text-white);" onclick="closeModal('addExpenseModal')">Cancel</button>
-            <button class="btn-primary" style="background: var(--danger);">Authorize Expense</button>
-        </div>
-    </div>
-</div>
+<!-- Expense modals are inline in expenses.php -->
 
 <!-- Add Staff Modal -->
 <div class="modal-overlay" id="addUserModal">

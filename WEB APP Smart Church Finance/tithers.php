@@ -127,7 +127,6 @@ include 'includes/sidebar.php';
                 <div class="input-group">
                     <label>Network Category</label>
                     <select id="newNetwork" class="pill-input">
-                        <option value="Children">Children</option>
                         <option value="KKB">KKB</option>
                         <option value="YAN">YAN (Young Adults)</option>
                         <option value="Men">Men's Network</option>
@@ -142,7 +141,7 @@ include 'includes/sidebar.php';
 
                 <div class="input-group">
                     <label>Phone Number</label>
-                    <input type="text" id="newPhone" class="pill-input" placeholder="+63 9XX XXX XXXX">
+                    <input type="text" id="newPhone" class="pill-input" placeholder="09123456789" maxlength="11" pattern="\d{11}" title="Please enter exactly 11 numeric digits" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
                 </div>
 
                 <button class="btn-pill-green" style="margin-top: 10px; width: 100%;" onclick="submitNewMember()">
@@ -179,7 +178,6 @@ include 'includes/sidebar.php';
                 <div class="input-group">
                     <label>Network Category</label>
                     <select id="editNetwork" class="pill-input">
-                        <option value="Children">Children</option>
                         <option value="KKB">KKB</option>
                         <option value="YAN">YAN (Young Adults)</option>
                         <option value="Men">Men's Network</option>
@@ -194,7 +192,7 @@ include 'includes/sidebar.php';
 
                 <div class="input-group">
                     <label>Phone Number</label>
-                    <input type="text" id="editPhone" class="pill-input">
+                    <input type="text" id="editPhone" class="pill-input" placeholder="09123456789" maxlength="11" pattern="\d{11}" title="Please enter exactly 11 numeric digits" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
                 </div>
 
                 <button class="btn-pill-green" style="margin-top: 10px; width: 100%;" onclick="saveMemberEdits()">

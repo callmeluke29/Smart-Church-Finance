@@ -345,53 +345,75 @@ include 'includes/sidebar.php';
                 </div>
             </div>
 
-            <!-- Encoding Input Hub -->
-            <div class="glass"
-                style="padding: 24px; border-radius: 20px; background: rgba(255,255,255,0.02); margin-bottom: 32px;">
-                <div style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 16px; align-items: end;">
-                    <div class="input-group">
-                        <label>Select Tither</label>
-                        <select id="memberSelect" class="pill-input">
-                            <option value="" disabled selected>Search member...</option>
-                            <?php foreach ($members as $m): ?>
-                                <option value="<?php echo $m['id']; ?>"
-                                    data-name="<?php echo htmlspecialchars($m['last_name'] . ', ' . $m['first_name']); ?>"
-                                    data-network="<?php echo htmlspecialchars($m['network']); ?>">
-                                    <?php echo htmlspecialchars($m['last_name'] . ', ' . $m['first_name']); ?>
-                                </option>
-                            <?php endforeach; ?>
-                        </select>
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: start;">
+                <!-- Left: Physical Cash -->
+                <div>
+                    <!-- Encoding Input Hub -->
+                    <div class="glass"
+                        style="padding: 24px; border-radius: 20px; background: rgba(255,255,255,0.02); margin-bottom: 24px;">
+                        <h3 style="font-size: 1.1rem; margin-bottom: 16px; color: var(--text-dim);"><i data-lucide="coins" style="width: 18px; margin-right: 8px; vertical-align: middle;"></i>Physical Cash Encoder</h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 16px; align-items: end;">
+                            <div class="input-group" style="position: relative;">
+                                <label>Select / Search Tither</label>
+                                <div style="display: flex; align-items: center; position: relative;">
+                                    <input type="text" id="memberSearchInput" class="pill-input" placeholder="Type or click ▼ to browse..." autocomplete="off"
+                                        oninput="filterMembers(this.value)"
+                                        onfocus="showMemberDropdown(true)"
+                                        style="padding-right: 40px; flex: 1; border-radius: 14px;">
+                                    <button type="button" onclick="toggleMemberDropdown()" tabindex="-1"
+                                        style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+                                        background: none; border: none; cursor: pointer; color: var(--text-dim); padding: 4px 6px;"
+                                        title="Browse all tithers">
+                                        <i data-lucide="chevron-down" id="memberDropdownChevron" style="width: 16px; height: 16px; transition: transform 0.2s;"></i>
+                                    </button>
+                                </div>
+                                <input type="hidden" id="memberSelect">
+                                <div id="memberDropdown" style="display:none; position: absolute; top: calc(100% + 2px); left: 0; right: 0; z-index: 9999;
+                                    background: #0d2a1f; border: 1px solid rgba(16,185,129,0.25); border-radius: 12px;
+                                    max-height: 240px; overflow-y: auto; box-shadow: 0 12px 32px rgba(0,0,0,0.5);">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>Amount (PHP)</label>
+                                <input type="number" id="titheAmount" class="pill-input" placeholder="0.00">
+                            </div>
+                            <button class="btn-pill-green" style="height: 52px; padding: 0 32px;" onclick="addTither()">
+                                <i data-lucide="plus"></i> Add
+                            </button>
+                        </div>
+
+                        <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.05); display: flex; gap: 12px;">
+                            <button class="tool-btn" onclick="openModal('addMemberModal')"
+                                style="font-size: 0.85rem; background: rgba(255,255,255,0.05); padding: 8px 16px; border-radius: 12px; border: 1px solid var(--glass-border);">
+                                <i data-lucide="user-plus" style="width: 14px;"></i> Not in list? Add New Tither
+                            </button>
+                        </div>
                     </div>
-                    <div class="input-group">
-                        <label>Amount (PHP)</label>
-                        <input type="number" id="titheAmount" class="pill-input" placeholder="0.00">
-                    </div>
-                    <button class="btn-pill-green" style="height: 52px; padding: 0 32px;" onclick="addTither()">
-                        <i data-lucide="plus"></i> Add
-                    </button>
+
+                    <table class="glass-table" id="overviewTable">
+                        <thead>
+                            <tr>
+                                <th>Tither Name</th>
+                                <th>Network</th>
+                                <th style="text-align: right;">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- JS Injected -->
+                        </tbody>
+                    </table>
                 </div>
 
-                <div
-                    style="margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.05); display: flex; gap: 12px;">
-                    <button class="tool-btn" onclick="openModal('addMemberModal')"
-                        style="font-size: 0.85rem; background: rgba(255,255,255,0.05); padding: 8px 16px; border-radius: 12px; border: 1px solid var(--glass-border);">
-                        <i data-lucide="user-plus" style="width: 14px;"></i> Not in list? Add New Tither
-                    </button>
+                <!-- Right: Online Transactions (Read-Only side verification) -->
+                <div>
+                     <h3 style="font-size: 1.1rem; margin-bottom: 16px; color: var(--primary);"><i data-lucide="smartphone" style="width: 18px; margin-right: 8px; vertical-align: middle;"></i>Online Transactions</h3>
+                     <div id="onlineSideList" class="glass" style="padding: 16px; border-radius: 12px; background: rgba(255,255,255,0.02); height: 500px; overflow-y: auto;">
+                         <p style="text-align: center; color: var(--text-dim); padding-top: 20px;">Fetching records...</p>
+                     </div>
                 </div>
             </div>
 
-            <table class="glass-table" id="overviewTable">
-                <thead>
-                    <tr>
-                        <th>Tither Name</th>
-                        <th>Network</th>
-                        <th style="text-align: right;">Amount</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <!-- JS Injected -->
-                </tbody>
-            </table>
+
             <div
                 style="margin-top: 32px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 32px; text-align: right;">
                 <button class="btn-pill-green" style="height: 56px; padding: 0 40px; width: auto;"
@@ -436,10 +458,8 @@ include 'includes/sidebar.php';
 
                 <div style="display: flex; flex-direction: column;">
                     <div class="tally-dash" style="margin-bottom: 24px;">
-                        <h3
-                            style="font-size: 1rem; color: var(--text-dim); margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;">
+                        <h3 style="font-size: 1rem; color: var(--text-dim); margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;">
                             Live Tally Check</h3>
-
                         <div class="tally-stat">
                             <span class="label">Encoded (Database)</span>
                             <span class="value" id="tallyTotalInput" style="color: var(--text-white);">0</span>
@@ -450,22 +470,9 @@ include 'includes/sidebar.php';
                         </div>
                     </div>
 
-                    <div class="input-group" style="margin-bottom: 20px;">
-                        <label>Offering</label>
-                        <input type="number" id="offeringInput" class="pill-input" value="0" onkeyup="computeDenoms()"
-                            onchange="computeDenoms()">
-                    </div>
-
-                    <div
-                        style="margin-top: 10px; padding: 20px; background: rgba(5, 150, 105, 0.1); border-radius: 16px; text-align: center;">
-                        <div style="font-size: 0.8rem; color: var(--text-dim);">Total Service Amount</div>
-                        <div id="overallTotalDisplay" style="font-size: 2rem; font-weight: 800; color: var(--primary);">
-                            0</div>
-                    </div>
-
                     <button id="btnProceedTithe" class="proceed-btn locked" onclick="goToStep(4)"
                         style="margin-top: 24px;">
-                        <i data-lucide="lock"></i> Complete Count
+                        <i data-lucide="lock"></i> Tithes Verified — Next: Count Offering
                     </button>
                 </div>
             </div>
@@ -489,7 +496,7 @@ include 'includes/sidebar.php';
             <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px;">
                 <div>
                     <h2 style="color: var(--text-white); font-size: 1.4rem; margin-bottom: 16px; font-weight: 700;">
-                        Denomination Breakdowns</h2>
+                        <i data-lucide="hand-coins" style="width:20px; margin-right:8px; vertical-align:middle;"></i>Offering Denomination Count</h2>
                     <table class="glass-table" id="overallDenomTable" style="margin: 0;">
                         <thead>
                             <tr>
@@ -515,12 +522,16 @@ include 'includes/sidebar.php';
                             Final Tally</h3>
 
                         <div class="tally-stat">
-                            <span class="label">Expected Total</span>
-                            <span class="value" id="finalTotalInput">0</span>
+                            <span class="label">Tithes (Encoded)</span>
+                            <span class="value" id="finalTitheEncoded">0</span>
                         </div>
                         <div class="tally-stat">
-                            <span class="label">Verified Cash</span>
+                            <span class="label">Offering (Counted)</span>
                             <span class="value" id="finalOverallTotal">0</span>
+                        </div>
+                        <div class="tally-stat" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 12px; margin-top: 8px;">
+                            <span class="label" style="color: var(--primary);">Combined Total</span>
+                            <span class="value" id="finalTotalInput" style="color: var(--primary);">0</span>
                         </div>
                     </div>
 
@@ -628,27 +639,31 @@ include 'includes/sidebar.php';
                         <tbody></tbody>
                         <tfoot>
                             <tr>
-                                <th colspan="2" style="text-align: right; color: var(--text-dim); font-size: 0.95rem;">
-                                    Physical Cash Enclosed</th>
-                                <th id="ovFinalPhysicalTotal"
-                                    style="text-align: right; color: var(--text-dim); font-size: 0.95rem;">₱0</th>
+                                <th colspan="3" style="padding: 6px 12px; color: var(--primary); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.7;">Tithes</th>
                             </tr>
                             <tr>
-                                <th colspan="2" style="text-align: right; color: #3b82f6; font-size: 0.95rem;">
-                                    Online Payments (GCash/Bank)</th>
-                                <th id="ovFinalOnlineTotal"
-                                    style="text-align: right; color: #3b82f6; font-size: 0.95rem;">₱0</th>
+                                <th colspan="2" style="text-align: right; color: var(--text-dim); font-size: 0.95rem;">Physical Cash (Tithes)</th>
+                                <th id="ovFinalTithesPhysical" style="text-align: right; color: var(--text-dim); font-size: 0.95rem;">₱0</th>
                             </tr>
                             <tr>
-                                <th colspan="2" style="text-align: right; color: var(--primary); font-size: 1.2rem;">
-                                    Overall Vault Total</th>
-                                <th id="ovFinalGrandTotal"
-                                    style="text-align: right; color: var(--primary); font-size: 1.2rem;">₱0</th>
+                                <th colspan="3" style="padding: 6px 12px; color: #3b82f6; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.7;">Offering</th>
+                            </tr>
+                            <tr>
+                                <th colspan="2" style="text-align: right; color: var(--text-dim); font-size: 0.95rem;">Physical Cash (Offering)</th>
+                                <th id="ovFinalOfferingPhysical" style="text-align: right; color: var(--text-dim); font-size: 0.95rem;">₱0</th>
+                            </tr>
+                            <tr>
+                                <th colspan="2" style="text-align: right; color: #3b82f6; font-size: 0.95rem;">Online Payments (GCash/Bank)</th>
+                                <th id="ovFinalOnlineTotal" style="text-align: right; color: #3b82f6; font-size: 0.95rem;">₱0</th>
+                            </tr>
+                            <tr style="background: rgba(16,185,129,0.06);">
+                                <th colspan="2" style="text-align: right; color: var(--primary); font-size: 1.2rem;">Overall Vault Total</th>
+                                <th id="ovFinalGrandTotal" style="text-align: right; color: var(--primary); font-size: 1.2rem;">₱0</th>
                             </tr>
                         </tfoot>
                     </table>
 
-                    <button onclick="submitCollection()" class="btn-pill-green glow"
+                    <button onclick="submitCollection(this)" class="btn-pill-green glow"
                         style="margin-top: 60px; height: 60px; width: 100%; font-size: 1.2rem;">
                         <i data-lucide="check-circle"></i> Confirm & Save to Records
                     </button>
@@ -689,7 +704,7 @@ include 'includes/sidebar.php';
                 <div class="input-group">
                     <label>Network</label>
                     <select id="newNetwork" class="pill-input">
-                        <option value="Children">Children</option>
+
                         <option value="KKB">KKB</option>
                         <option value="YAN">YAN</option>
                         <option value="Men">Men</option>
@@ -704,7 +719,7 @@ include 'includes/sidebar.php';
 
                 <div class="input-group">
                     <label>Phone Number</label>
-                    <input type="text" id="newPhone" class="pill-input" placeholder="09XX XXX XXXX">
+                    <input type="text" id="newPhone" class="pill-input" placeholder="09123456789" maxlength="11" pattern="\d{11}" title="Please enter exactly 11 numeric digits" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
                 </div>
 
                 <button type="button" class="btn-pill-green" style="width: 100%;" onclick="submitNewTither()">
@@ -730,6 +745,85 @@ include 'includes/sidebar.php';
     };
 
     const denoms = [1000, 500, 200, 100, 50, 20, 10, 5, 1, 0.25];
+
+    // --- Member Combobox (Search + Dropdown) ---
+    const allMembers = <?php echo json_encode(array_map(fn($m) => [
+        'id'      => (int)$m['id'],
+        'name'    => $m['last_name'] . ', ' . $m['first_name'],
+        'network' => $m['network']
+    ], $members)); ?>;
+
+    let selectedMemberData = null;
+    let memberDropdownOpen  = false;
+
+    function renderMemberDropdown(list) {
+        const dropdown = document.getElementById('memberDropdown');
+        if (!dropdown) return;
+        if (list.length === 0) {
+            dropdown.innerHTML = '<div style="padding:12px 16px;color:var(--text-dim);font-size:0.88rem;">No member found</div>';
+        } else {
+            dropdown.innerHTML = list.map(m => `
+                <div onclick="selectMember(${m.id},'${m.name.replace(/'/g,"\\'")}','${m.network}')"
+                    style="padding:10px 16px;cursor:pointer;font-size:0.92rem;color:#e2e8f0;
+                    border-bottom:1px solid rgba(255,255,255,0.04);transition:background 0.15s;"
+                    onmouseenter="this.style.background='rgba(16,185,129,0.12)'"
+                    onmouseleave="this.style.background=''"
+                >${m.name} <span style="font-size:0.75rem;color:var(--text-dim);">— ${m.network}</span></div>
+            `).join('');
+        }
+        dropdown.style.display = 'block';
+        memberDropdownOpen = true;
+        const chevron = document.getElementById('memberDropdownChevron');
+        if (chevron) chevron.style.transform = 'rotate(180deg)';
+    }
+
+    function filterMembers(query) {
+        const q = query.trim().toLowerCase();
+        document.getElementById('memberSelect').value = '';
+        selectedMemberData = null;
+        renderMemberDropdown(q ? allMembers.filter(m => m.name.toLowerCase().includes(q)) : allMembers);
+    }
+
+    function showMemberDropdown(showAll) {
+        const q = document.getElementById('memberSearchInput').value.trim().toLowerCase();
+        renderMemberDropdown((q && !showAll) ? allMembers.filter(m => m.name.toLowerCase().includes(q)) : allMembers);
+    }
+
+    function toggleMemberDropdown() {
+        if (memberDropdownOpen) {
+            document.getElementById('memberDropdown').style.display = 'none';
+            memberDropdownOpen = false;
+            const chevron = document.getElementById('memberDropdownChevron');
+            if (chevron) chevron.style.transform = 'rotate(0deg)';
+        } else {
+            const q = document.getElementById('memberSearchInput').value.trim().toLowerCase();
+            renderMemberDropdown(q ? allMembers.filter(m => m.name.toLowerCase().includes(q)) : allMembers);
+            document.getElementById('memberSearchInput').focus();
+        }
+    }
+
+    function selectMember(id, name, network) {
+        document.getElementById('memberSearchInput').value = name;
+        document.getElementById('memberSelect').value = id;
+        selectedMemberData = { id, name, network };
+        document.getElementById('memberDropdown').style.display = 'none';
+        memberDropdownOpen = false;
+        const chevron = document.getElementById('memberDropdownChevron');
+        if (chevron) chevron.style.transform = 'rotate(0deg)';
+        document.getElementById('titheAmount').focus();
+    }
+
+    document.addEventListener('click', function(e) {
+        const inp = document.getElementById('memberSearchInput');
+        const dd  = document.getElementById('memberDropdown');
+        const btn = document.getElementById('memberDropdownChevron');
+        if (!inp || !dd) return;
+        if (!inp.contains(e.target) && !dd.contains(e.target) && (!btn || !btn.closest('button').contains(e.target))) {
+            dd.style.display = 'none';
+            memberDropdownOpen = false;
+            if (btn) btn.style.transform = 'rotate(0deg)';
+        }
+    });
 
     // --- Persistence-Ready Navigation ---
     document.addEventListener('DOMContentLoaded', () => {
@@ -834,6 +928,9 @@ include 'includes/sidebar.php';
 
             document.querySelectorAll('.lblServiceStr').forEach(e => e.innerText = "Service: " + state.service);
             document.querySelectorAll('.lblDateStr').forEach(e => e.innerText = "Date: " + state.date);
+            
+            // Re-fetch online payments implicitly without changing step until data is back (or populate async)
+            fetchOnlinePayments(undefined, true);
         }
         if (step === 3) {
             if (state.tokes.length === 0) return alert("Please enter at least one tither.");
@@ -846,26 +943,67 @@ include 'includes/sidebar.php';
         }
         if (step === 5) {
             document.getElementById('step4').classList.remove('active');
-            fetch(`ajax_get_online_payments.php?date=${state.date}&service=${encodeURIComponent(state.service)}`)
-                .then(res => res.json())
-                .then(data => {
-                    if(data.success) {
-                        state.onlinePayments = data;
-                    } else {
-                        state.onlinePayments = { payments: [], total_tithes: 0, total_offering: 0 };
-                    }
-                    renderStep(step);
-                    populateOverviewCheck();
-                })
-                .catch(err => {
-                    state.onlinePayments = { payments: [], total_tithes: 0, total_offering: 0 };
-                    renderStep(step);
-                    populateOverviewCheck();
-                });
+            fetchOnlinePayments(() => {
+                renderStep(step);
+                populateOverviewCheck();
+            });
             return;
         }
 
         renderStep(step);
+    }
+
+    function fetchOnlinePayments(callback, populateSideList = false) {
+        fetch(`ajax_get_online_payments.php?date=${state.date}&service=${encodeURIComponent(state.service)}`)
+            .then(res => res.json())
+            .then(data => {
+                if(data.success) {
+                    state.onlinePayments = data;
+                } else {
+                    state.onlinePayments = { payments: [], total_tithes: 0, total_offering: 0 };
+                }
+                if (populateSideList) renderOnlineSideList();
+                if (callback) callback();
+            })
+            .catch(err => {
+                state.onlinePayments = { payments: [], total_tithes: 0, total_offering: 0 };
+                if (populateSideList) renderOnlineSideList();
+                if (callback) callback();
+            });
+    }
+
+    function renderOnlineSideList() {
+        const container = document.getElementById('onlineSideList');
+        if (!container) return;
+        
+        let html = '';
+        if (state.onlinePayments && state.onlinePayments.payments && state.onlinePayments.payments.length > 0) {
+            state.onlinePayments.payments.forEach(p => {
+                const isTithe = p.fund_type === 'tithe';
+                let receiptImgHtml = '';
+                if(p.receipt_path) {
+                    receiptImgHtml = `<div style="margin-top: 12px;"><a href="${p.receipt_path}" target="_blank" title="Click to view full receipt"><img src="${p.receipt_path}" style="height: 60px; width: 60px; object-fit: cover; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); cursor: zoom-in; opacity: 0.8; transition: opacity 0.2s;" onmouseenter="this.style.opacity='1'" onmouseleave="this.style.opacity='0.8'"></a></div>`;
+                }
+
+                html += `
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; padding: 12px; margin-bottom: 12px;">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                            <strong style="color: var(--text-white); font-size: 0.95rem;">${p.last_name}, ${p.first_name}</strong>
+                            <span style="font-weight: 800; color: ${isTithe ? '#10b981' : '#3b82f6'};">₱${parseFloat(p.amount).toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2})}</span>
+                        </div>
+                        <div style="display: flex; gap: 8px; align-items: center; font-size: 0.75rem; color: var(--text-dim); flex-wrap: wrap;">
+                            <span style="background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px; text-transform: uppercase;">${p.payment_method}</span>
+                            <span>Ref: ${p.reference_number}</span>
+                            <span style="color: ${isTithe ? '#10b981' : '#3b82f6'}; text-transform: uppercase;">• ${p.fund_type}</span>
+                        </div>
+                        ${receiptImgHtml}
+                    </div>
+                `;
+            });
+        } else {
+            html = '<p style="text-align: center; color: var(--text-dim); padding-top: 20px;">No online transactions for this service.</p>';
+        }
+        container.innerHTML = html;
     }
 
     function populateOverviewCheck() {
@@ -907,56 +1045,66 @@ include 'includes/sidebar.php';
             });
         }
 
-        // Denom Table
+        // Denom Table — show tithes denominations section, then offering denominations section
         let dBody = document.querySelector('#ovDenomTable tbody');
         dBody.innerHTML = '';
-        let physicalTotal = 0;
+
+        // --- Tithes Denominations ---
+        let tithesPhysical = 0;
+        let hasTitheDenoms = false;
+        dBody.innerHTML += `<tr><td colspan="3" style="font-weight:700; color:var(--primary); padding:8px 12px; font-size:0.8rem; text-transform:uppercase; letter-spacing:1px; background:rgba(16,185,129,0.06);">Tithes Denominations</td></tr>`;
         denoms.forEach(d => {
-            let qty = parseInt(document.getElementById(`overall_count_${d}`).value) || 0;
+            let qty = parseInt(document.getElementById(`count_${d}`)?.value) || 0;
             if (qty > 0) {
+                hasTitheDenoms = true;
                 let sub = qty * d;
-                physicalTotal += sub;
-                dBody.innerHTML += `
-                    <tr>
-                        <td style="font-weight: 700;">${d.toLocaleString()}</td>
-                        <td style="text-align: center;">${qty}</td>
-                        <td style="text-align: right; font-weight: 700;">₱${sub.toLocaleString()}</td>
-                    </tr>
-                `;
+                tithesPhysical += sub;
+                dBody.innerHTML += `<tr><td style="font-weight:700;">${d.toLocaleString()}</td><td style="text-align:center;">${qty}</td><td style="text-align:right;font-weight:700;">₱${sub.toLocaleString()}</td></tr>`;
             }
         });
+        if (!hasTitheDenoms) dBody.innerHTML += `<tr><td colspan="3" style="color:var(--text-dim);font-size:0.85rem;padding:8px 12px;">No denomination entered</td></tr>`;
 
-        // If there's an offering, add it to the denom table as a row or just update grand total
-        if (state.offeringTotal > 0) {
-            dBody.innerHTML += `
-                <tr style="background: rgba(16, 185, 129, 0.05);">
-                    <td colspan="2" style="font-weight: 700; color: var(--primary);">Offering</td>
-                    <td style="text-align: right; font-weight: 800; color: var(--primary);">₱${state.offeringTotal.toLocaleString()}</td>
-                </tr>
-            `;
-        }
+        // --- Offering Denominations ---
+        let offeringPhysical = state.offeringTotal || 0; 
+        let hasOfferingDenoms = false;
+        dBody.innerHTML += `<tr><td colspan="3" style="font-weight:700; color:#3b82f6; padding:8px 12px; font-size:0.8rem; text-transform:uppercase; letter-spacing:1px; background:rgba(59,130,246,0.06);">Offering Denominations</td></tr>`;
+        denoms.forEach(d => {
+            let qty = parseInt(document.getElementById(`overall_count_${d}`)?.value) || 0;
+            if (qty > 0) {
+                hasOfferingDenoms = true;
+                let sub = qty * d;
+                dBody.innerHTML += `<tr><td style="font-weight:700;">${d.toLocaleString()}</td><td style="text-align:center;">${qty}</td><td style="text-align:right;font-weight:700;">₱${sub.toLocaleString()}</td></tr>`;
+            }
+        });
+        if (!hasOfferingDenoms) dBody.innerHTML += `<tr><td colspan="3" style="color:var(--text-dim);font-size:0.85rem;padding:8px 12px;">No denomination entered</td></tr>`;
 
-        // The denominations already include the offering cash if counted together.
-        // The Verification logic below compares physicalTotal vs (titheTotal + offeringTotal).
-        let grandTotal = physicalTotal; 
-        document.getElementById('ovFinalPhysicalTotal').innerText = '₱' + grandTotal.toLocaleString();
+        // Update footer totals
+        let tithesEl = document.getElementById('ovFinalTithesPhysical');
+        if (tithesEl) tithesEl.innerText = '₱' + tithesPhysical.toLocaleString();
 
-        let onlineTotal = (state.onlinePayments.total_tithes || 0) + (state.onlinePayments.total_offering || 0);
-        document.getElementById('ovFinalOnlineTotal').innerText = '₱' + onlineTotal.toLocaleString();
+        let offeringEl = document.getElementById('ovFinalOfferingPhysical');
+        if (offeringEl) offeringEl.innerText = '₱' + offeringPhysical.toLocaleString();
 
-        let combinedTotal = grandTotal + onlineTotal;
-        document.getElementById('ovFinalGrandTotal').innerText = '₱' + combinedTotal.toLocaleString();
+        let onlineTotal = (state.onlinePayments?.total_tithes || 0) + (state.onlinePayments?.total_offering || 0);
+        let onlineEl = document.getElementById('ovFinalOnlineTotal');
+        if (onlineEl) onlineEl.innerText = '₱' + onlineTotal.toLocaleString();
+
+        let grandTotal = tithesPhysical + offeringPhysical + onlineTotal;
+        let grandEl = document.getElementById('ovFinalGrandTotal');
+        if (grandEl) grandEl.innerText = '₱' + grandTotal.toLocaleString();
 
         lucide.createIcons();
     }
 
     function addTither() {
-        let select = document.getElementById('memberSelect');
-        let amount = parseFloat(document.getElementById('titheAmount').value) || 0;
-        let memberId = select.value;
-        let name = select.options[select.selectedIndex].text;
+        let memberId = document.getElementById('memberSelect').value;
+        let amount   = parseFloat(document.getElementById('titheAmount').value) || 0;
 
-        if (!memberId || amount <= 0) return alert("Please select a member and enter a valid amount.");
+        if (!selectedMemberData || !memberId) return alert("Please select a member from the dropdown.");
+        if (amount <= 0) return alert("Please enter a valid amount.");
+
+        let name    = selectedMemberData.name;
+        let network = selectedMemberData.network;
 
         // Duplication check
         let exists = state.tokes.find(t => t.member_id == memberId);
@@ -964,18 +1112,14 @@ include 'includes/sidebar.php';
             return alert(`${name} is already in the list. Use the 'Edit' button to change their amount.`);
         }
 
-        // Get network from select data attribute
-        let network = select.options[select.selectedIndex].getAttribute('data-network') || 'N/A';
+        state.tokes.push({ member_id: memberId, name, network, amount });
 
-        state.tokes.push({
-            member_id: memberId,
-            name: name,
-            network: network,
-            amount: amount
-        });
-
+        // Clear search after add
+        document.getElementById('memberSearchInput').value = '';
+        document.getElementById('memberSelect').value = '';
+        selectedMemberData = null;
         document.getElementById('titheAmount').value = '';
-        saveDraft(); // Update draft
+        saveDraft();
         renderOverviewTable();
     }
 
@@ -1062,24 +1206,21 @@ include 'includes/sidebar.php';
             if (subDisplay) subDisplay.innerText = '₱' + sum.toLocaleString();
         });
 
-        state.offeringTotal = parseFloat(document.getElementById('offeringInput').value) || 0;
-
         let physicalVal = document.getElementById('tallyTotalTithes');
         if (physicalVal) physicalVal.innerText = '₱' + physicalTotal.toLocaleString();
 
         let encodedVal = document.getElementById('tallyTotalInput');
         if (encodedVal) encodedVal.innerText = '₱' + state.titheTotal.toLocaleString();
 
-        let grandTotal = physicalTotal + state.offeringTotal;
-        let overallDisplay = document.getElementById('overallTotalDisplay');
-        if (overallDisplay) overallDisplay.innerText = '₱' + grandTotal.toLocaleString();
+        // Store counted tithes physical
+        state.tithesPhysical = physicalTotal;
 
         let btn = document.getElementById('btnProceedTithe');
         if (btn) {
             if (physicalTotal === state.titheTotal && state.titheTotal > 0) {
                 btn.classList.remove('locked');
                 btn.classList.add('ready');
-                btn.innerHTML = `<i data-lucide="check-circle"></i> Match Found: Proceed`;
+                btn.innerHTML = `<i data-lucide="check-circle"></i> Tithes Match — Next: Count Offering`;
                 if (physicalVal) physicalVal.style.color = 'var(--primary)';
                 if (encodedVal) encodedVal.style.color = 'var(--primary)';
             } else {
@@ -1094,33 +1235,32 @@ include 'includes/sidebar.php';
     }
 
     function computeOverallDenoms() {
-        let physicalTotal = 0;
+        // This table is now the OFFERING denomination counter
+        let offeringPhysical = 0;
         denoms.forEach(d => {
             let input = document.getElementById(`overall_count_${d}`);
             let qty = input ? (parseInt(input.value) || 0) : 0;
             let sum = qty * d;
-            physicalTotal += sum;
+            offeringPhysical += sum;
             let subDisplay = document.getElementById(`total_overall_count_${d}`);
             if (subDisplay) subDisplay.innerText = '₱' + sum.toLocaleString();
         });
 
-        let checkTotal = document.getElementById('overallCheckTotal');
-        if (checkTotal) checkTotal.innerText = '₱' + physicalTotal.toLocaleString();
+        state.offeringTotal = offeringPhysical;
 
-        let expectedTotal = state.titheTotal + state.offeringTotal;
-        let finalOverallTotal = document.getElementById('finalOverallTotal');
-        if (finalOverallTotal) finalOverallTotal.innerText = '₱' + physicalTotal.toLocaleString();
-
-        let finalTotalInput = document.getElementById('finalTotalInput');
-        if (finalTotalInput) finalTotalInput.innerText = '₱' + expectedTotal.toLocaleString();
-
-        if (finalOverallTotal) {
-            if (physicalTotal === expectedTotal && expectedTotal > 0) {
-                finalOverallTotal.style.color = 'var(--primary)';
-            } else {
-                finalOverallTotal.style.color = 'var(--danger)';
-            }
+        // Update right panel summary
+        let finalOffering = document.getElementById('finalOverallTotal');
+        if (finalOffering) {
+            finalOffering.innerText = '₱' + offeringPhysical.toLocaleString();
+            finalOffering.style.color = offeringPhysical > 0 ? 'var(--primary)' : 'var(--danger)';
         }
+
+        let tithesEncoded = document.getElementById('finalTitheEncoded');
+        if (tithesEncoded) tithesEncoded.innerText = '₱' + state.titheTotal.toLocaleString();
+
+        let combinedTotal = state.titheTotal + offeringPhysical;
+        let finalTotal = document.getElementById('finalTotalInput');
+        if (finalTotal) finalTotal.innerText = '₱' + combinedTotal.toLocaleString();
     }
 
     function submitNewTither() {
@@ -1202,7 +1342,7 @@ include 'includes/sidebar.php';
         lucide.createIcons();
     }
 
-    function submitCollection() {
+    function submitCollection(btn) {
         // REQUIRED: Counter Check
         let checkerSelects = document.querySelectorAll('.checker-select');
         let counterCheckers = [];
@@ -1214,39 +1354,51 @@ include 'includes/sidebar.php';
             return;
         }
 
+        // Compute physical totals from denomination inputs (same logic as populateOverviewCheck)
+        let tithesPhysical = 0;
+        denoms.forEach(d => {
+            let qty = parseInt(document.getElementById(`count_${d}`)?.value) || 0;
+            tithesPhysical += qty * d;
+        });
+        let offeringPhysical = state.offeringTotal || 0;
+        let physicalTotal = tithesPhysical + offeringPhysical;
         let expectedTotal = state.titheTotal + state.offeringTotal;
-        // Use the physical total from Step 5, since online payments are completely separate
-        let physicalString = document.getElementById('ovFinalPhysicalTotal').innerText.replace('₱', '').replace(/,/g, '');
-        let physicalTotal = parseFloat(physicalString) || 0;
 
-        // Tolerance for floating point
-        if (Math.abs(physicalTotal - expectedTotal) > 0.01 || expectedTotal === 0) {
-            return alert("Verification Error: The encoded amount (₱" + expectedTotal + ") does not match the physical count (₱" + physicalTotal + "). Please go back and correct it.");
+        // Tolerance check: tithes physical must match encoded tithes
+        if (Math.abs(tithesPhysical - state.titheTotal) > 0.01 || state.titheTotal === 0) {
+            return alert(`Verification Error: Tithes encoded (₱${state.titheTotal.toLocaleString()}) does not match physical count (₱${tithesPhysical.toLocaleString()}). Please go back to Step 3 and correct it.`);
         }
 
-        // Collect denomination counts
-        let finalDenoms = {};
+        // Collect denomination counts (tithes)
+        let titheDenoms = {};
         denoms.forEach(d => {
-            finalDenoms[d] = parseInt(document.getElementById(`overall_count_${d}`).value) || 0;
+            titheDenoms[d] = parseInt(document.getElementById(`count_${d}`)?.value) || 0;
+        });
+
+        // Collect denomination counts (offering)
+        let offeringDenoms = {};
+        denoms.forEach(d => {
+            offeringDenoms[d] = parseInt(document.getElementById(`overall_count_${d}`)?.value) || 0;
         });
 
         const payload = {
             service: state.service,
             date: state.date,
             tokes: state.tokes,
-            offering: state.offeringTotal,
-            denominations: finalDenoms,
+            offering: offeringPhysical,
+            tithe_denominations: titheDenoms,
+            offering_denominations: offeringDenoms,
             counter_checker_ids: counterCheckers,
             online_tithes: state.onlinePayments.total_tithes || 0,
             online_offering: state.onlinePayments.total_offering || 0,
             online_payment_ids: state.onlinePayments.payments ? state.onlinePayments.payments.map(p => p.id) : []
         };
 
-        const saveBtn = event.currentTarget;
+        const saveBtn = btn;
         const originalHtml = saveBtn.innerHTML;
         saveBtn.disabled = true;
         saveBtn.style.opacity = '0.7';
-        saveBtn.innerHTML = `<i data-lucide="loader-2" class="animate-spin"></i> Finalizing Records...`;
+        saveBtn.innerHTML = `<i data-lucide="loader-2"></i> Finalizing Records...`;
         lucide.createIcons();
 
         fetch('save_collection.php', {
@@ -1259,7 +1411,7 @@ include 'includes/sidebar.php';
                 if (data.success) {
                     clearDraft();
                     alert("Collection Session Successfully Verified and Saved!");
-                    window.location.href = 'index.php'; // Success redirection
+                    window.location.href = 'index.php';
                 } else {
                     alert("Database Error: " + data.message);
                     saveBtn.disabled = false;

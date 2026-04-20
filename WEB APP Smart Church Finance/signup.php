@@ -93,7 +93,7 @@ include 'includes/header.php';
                     <label>Network Category</label>
                     <select name="network" class="input-glass" style="width: 100%; appearance: none; cursor: pointer;" required>
                         <option value="" disabled selected>Select your network</option>
-                        <option value="Children">Children</option>
+
                         <option value="KKB">KKB</option>
                         <option value="YAN">YAN (Young Adults)</option>
                         <option value="Men">Men's Network</option>
@@ -113,7 +113,7 @@ include 'includes/header.php';
                     <label>Phone Number (11 Digits)</label>
                     <div style="position: relative;">
                         <i data-lucide="phone" style="position: absolute; left: 16px; top: 13px; width: 18px; color: var(--text-dim);"></i>
-                        <input type="text" name="phone" class="input-glass" style="padding-left: 48px;" placeholder="09123456789" required maxlength="11" pattern="\d{11}" title="Please enter exactly 11 digits" value="<?php echo htmlspecialchars($phone ?? ''); ?>">
+                        <input type="text" name="phone" class="input-glass" style="padding-left: 48px;" placeholder="09123456789" required maxlength="11" pattern="\d{11}" title="Please enter exactly 11 digits" oninput="this.value = this.value.replace(/[^0-9]/g, '')" value="<?php echo htmlspecialchars($phone ?? ''); ?>">
                     </div>
                 </div>
 

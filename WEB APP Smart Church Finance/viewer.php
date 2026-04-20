@@ -261,7 +261,15 @@ if ($step === 3 && isset($_SESSION['viewer_member_id'])) {
                             </div>
                             <div class="input-group">
                                 <label>Upload Receipt / Screenshot</label>
-                                <input type="file" id="ogReceipt" class="pill-input" accept="image/*" style="padding: 8px;">
+                                <div id="ogReceiptDropzone" onclick="document.getElementById('ogReceipt').click()"
+                                    style="border: 2px dashed var(--glass-border); border-radius: 12px; padding: 24px; text-align: center; cursor: pointer; transition: border-color 0.2s; background: rgba(255,255,255,0.02);"
+                                    onmouseenter="this.style.borderColor='var(--primary)'" onmouseleave="this.style.borderColor='var(--glass-border)'">
+                                    <i data-lucide="upload-cloud" style="width:28px; height:28px; color:var(--text-dim); margin-bottom:8px;"></i>
+                                    <p style="color:var(--text-dim); font-size:0.85rem; margin:0;">Click to upload receipt</p>
+                                    <p style="color:var(--text-dim); font-size:0.75rem; margin-top:4px;">JPG, PNG, PDF supported</p>
+                                </div>
+                                <input type="file" id="ogReceipt" class="pill-input" accept="image/*, .pdf" style="display:none;" onchange="previewReceipt(this, 'ogReceiptDropzone', 'ogReceiptPreview')">
+                                <div id="ogReceiptPreview" style="margin-top: 10px; display:none; text-align: center;"></div>
                             </div>
                             <button onclick="submitOnlinePayment()" class="btn-pill-green" style="margin-top: 16px; padding: 16px; width: 100%;">
                                 Submit for Verification
@@ -294,7 +302,7 @@ if ($step === 3 && isset($_SESSION['viewer_member_id'])) {
                             </div>
                             <div class="input-group">
                                 <label>Phone Number</label>
-                                <input type="text" id="editPhone" class="pill-input" value="<?php echo htmlspecialchars($uProfile['phone'] ?? ''); ?>" required>
+                                <input type="text" id="editPhone" class="pill-input" value="<?php echo htmlspecialchars($uProfile['phone'] ?? ''); ?>" placeholder="09123456789" required maxlength="11" pattern="\d{11}" title="Please enter exactly 11 numeric digits" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
                             </div>
                             
                             <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.05); margin: 10px 0;">
@@ -322,6 +330,33 @@ if ($step === 3 && isset($_SESSION['viewer_member_id'])) {
                     function openModal(id) {
                         document.getElementById(id).style.display = 'flex';
                     }
+
+                    function previewReceipt(input, dropzoneId, previewId) {
+                        const file = input.files[0];
+                        const preview = document.getElementById(previewId);
+                        const dropzone = document.getElementById(dropzoneId);
+                        if (!file) return;
+
+                        const p = dropzone.querySelector('p');
+                        if (p) p.textContent = '✓ ' + file.name;
+
+                        preview.style.display = 'block';
+                        preview.innerHTML = '';
+
+                        if (file.type.startsWith('image/')) {
+                            const reader = new FileReader();
+                            reader.onload = e => {
+                                preview.innerHTML = `<img src="${e.target.result}" style="max-width:100%; max-height:200px; border-radius: 10px; border: 1px solid var(--glass-border);">`;
+                            };
+                            reader.readAsDataURL(file);
+                        } else {
+                            preview.innerHTML = `<div style="background: rgba(255,255,255,0.05); padding: 12px; border-radius: 8px; border: 1px solid var(--glass-border); color: var(--text-white); font-size: 0.9rem;">
+                                <i data-lucide="file-text" style="width:16px; margin-right:8px; vertical-align:text-bottom;"></i> ${file.name}
+                            </div>`;
+                            lucide.createIcons();
+                        }
+                    }
+
                     async function submitOnlinePayment() {
                         const amount = document.getElementById('ogAmount').value;
                         const fund_type = document.getElementById('ogFundType').value;

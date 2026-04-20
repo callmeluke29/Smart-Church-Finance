@@ -37,7 +37,7 @@ try {
         }
     }
 
-    $password = password_hash('password123', PASSWORD_DEFAULT);
+    $password = password_hash('password', PASSWORD_DEFAULT);
     $stmt = $conn->prepare("INSERT INTO users (first_name, last_name, network, email, phone, password, role) VALUES (?, ?, ?, ?, ?, ?, 'member')");
     $stmt->execute([$first_name, $last_name, $network, $email ?: null, $phone ?: null, $password]);
 

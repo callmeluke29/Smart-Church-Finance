@@ -26,8 +26,8 @@ class AIAnalyzer {
             $query = "
                 SELECT 
                     months.month_label,
-                    COALESCE(SUM(c.amount), 0) as total_collected,
-                    COALESCE(SUM(e.amount), 0) as total_expense
+                    COALESCE(c.amt, 0) as total_collected,
+                    COALESCE(e.amt, 0) as total_expense
                 FROM (
                     SELECT DATE_FORMAT(CURDATE(), '%Y-%m') as m, DATE_FORMAT(CURDATE(), '%b %Y') as month_label
                     UNION SELECT DATE_FORMAT(DATE_SUB(CURDATE(), INTERVAL 1 MONTH), '%Y-%m'), DATE_FORMAT(DATE_SUB(CURDATE(), INTERVAL 1 MONTH), '%b %Y')
@@ -36,9 +36,19 @@ class AIAnalyzer {
                     UNION SELECT DATE_FORMAT(DATE_SUB(CURDATE(), INTERVAL 4 MONTH), '%Y-%m'), DATE_FORMAT(DATE_SUB(CURDATE(), INTERVAL 4 MONTH), '%b %Y')
                     UNION SELECT DATE_FORMAT(DATE_SUB(CURDATE(), INTERVAL 5 MONTH), '%Y-%m'), DATE_FORMAT(DATE_SUB(CURDATE(), INTERVAL 5 MONTH), '%b %Y')
                 ) months
-                LEFT JOIN collections c ON DATE_FORMAT(c.created_at, '%Y-%m') = months.m
-                LEFT JOIN expenses e ON DATE_FORMAT(e.created_at, '%Y-%m') = months.m
-                GROUP BY months.m
+                LEFT JOIN (
+                    SELECT DATE_FORMAT(service_date, '%Y-%m') AS m, 
+                           SUM(total_tithes + total_offering + total_online_tithes + total_online_offering) as amt
+                    FROM collection_sessions 
+                    WHERE status = 'active'
+                    GROUP BY DATE_FORMAT(service_date, '%Y-%m')
+                ) c ON c.m = months.m
+                LEFT JOIN (
+                    SELECT DATE_FORMAT(expense_date, '%Y-%m') AS m, SUM(amount) as amt
+                    FROM expenses 
+                    WHERE status = 'active'
+                    GROUP BY DATE_FORMAT(expense_date, '%Y-%m')
+                ) e ON e.m = months.m
                 ORDER BY months.m ASC
             ";
             

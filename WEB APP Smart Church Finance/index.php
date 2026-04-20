@@ -266,10 +266,18 @@ include 'includes/sidebar.php';
                                 </div>
                             </td>
                             <td style="font-weight: 600;"><?php echo date('M j, Y', strtotime($row['service_date'])); ?></td>
-                            <td style="text-align: right; color: var(--text-dim);">
-                                ₱<?php echo number_format($row['total_tithes'] + $row['total_online_tithes'], 2); ?></td>
-                            <td style="text-align: right; color: var(--text-dim);">
-                                ₱<?php echo number_format($row['total_offering'] + $row['total_online_offering'], 2); ?></td>
+                            <td style="text-align: right;">
+                                <div style="font-weight: 700; color: var(--text-white);">₱<?php echo number_format($row['total_tithes'] + $row['total_online_tithes'], 2); ?></div>
+                                <div style="font-size: 0.7rem; color: var(--text-dim); margin-top: 2px;">
+                                    Cash: ₱<?php echo number_format($row['total_tithes'], 2); ?> | Online: ₱<?php echo number_format($row['total_online_tithes'], 2); ?>
+                                </div>
+                            </td>
+                            <td style="text-align: right;">
+                                <div style="font-weight: 700; color: var(--text-white);">₱<?php echo number_format($row['total_offering'] + $row['total_online_offering'], 2); ?></div>
+                                <div style="font-size: 0.7rem; color: var(--text-dim); margin-top: 2px;">
+                                    Cash: ₱<?php echo number_format($row['total_offering'], 2); ?> | Online: ₱<?php echo number_format($row['total_online_offering'], 2); ?>
+                                </div>
+                            </td>
                             <td style="text-align: right; font-weight: 800; color: var(--primary); font-size: 1rem;">
                                 ₱<?php echo number_format($row['grand_total'], 2); ?>
                             </td>
@@ -494,16 +502,59 @@ include 'includes/sidebar.php';
                 if (s.denominations_json) {
                     try {
                         const denoms = JSON.parse(s.denominations_json);
-                        let html = '<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">';
-                        for (const [val, qty] of Object.entries(denoms)) {
-                            if (qty > 0) {
-                                html += `<div style="display: flex; justify-content: space-between; padding: 6px 10px; background: rgba(255,255,255,0.03); border-radius: 8px;">
-                                    <span style="color: var(--text-dim); font-size: 0.85rem;">₱${parseInt(val).toLocaleString()}</span>
-                                    <span style="font-weight: 700; font-size: 0.85rem;">×${qty}</span>
-                                </div>`;
+                        let html = '';
+                        
+                        // Handle new split structure
+                        if (denoms.tithes || denoms.offering) {
+                            // --- Tithes Section ---
+                            html += `<div style="font-size: 0.7rem; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; opacity: 0.8;">Tithes Breakdown</div>`;
+                            html += '<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 16px;">';
+                            let hasTithes = false;
+                            if (denoms.tithes) {
+                                for (const [val, qty] of Object.entries(denoms.tithes)) {
+                                    if (qty > 0) {
+                                        hasTithes = true;
+                                        html += `<div style="display: flex; justify-content: space-between; padding: 6px 10px; background: rgba(255,255,255,0.03); border-radius: 8px;">
+                                            <span style="color: var(--text-dim); font-size: 0.85rem;">₱${parseInt(val).toLocaleString()}</span>
+                                            <span style="font-weight: 700; font-size: 0.85rem;">×${qty}</span>
+                                        </div>`;
+                                    }
+                                }
                             }
+                            if (!hasTithes) html += `<div style="grid-column: span 2; color: var(--text-dim); font-size: 0.85rem; text-align: center; padding: 10px;">— No Tithe Cash Counted —</div>`;
+                            html += '</div>';
+
+                            // --- Offering Section ---
+                            html += `<div style="font-size: 0.7rem; color: #3b82f6; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; opacity: 0.8;">Offering Breakdown</div>`;
+                            html += '<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">';
+                            let hasOffering = false;
+                            if (denoms.offering) {
+                                for (const [val, qty] of Object.entries(denoms.offering)) {
+                                    if (qty > 0) {
+                                        hasOffering = true;
+                                        html += `<div style="display: flex; justify-content: space-between; padding: 6px 10px; background: rgba(255,255,255,0.03); border-radius: 8px;">
+                                            <span style="color: var(--text-dim); font-size: 0.85rem;">₱${parseInt(val).toLocaleString()}</span>
+                                            <span style="font-weight: 700; font-size: 0.85rem;">×${qty}</span>
+                                        </div>`;
+                                    }
+                                }
+                            }
+                            if (!hasOffering) html += `<div style="grid-column: span 2; color: var(--text-dim); font-size: 0.85rem; text-align: center; padding: 10px;">— No Offering Cash Counted —</div>`;
+                            html += '</div>';
+                            
+                        } else {
+                            // Backward compatibility for old simple structure
+                            html = '<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">';
+                            for (const [val, qty] of Object.entries(denoms)) {
+                                if (qty > 0) {
+                                    html += `<div style="display: flex; justify-content: space-between; padding: 6px 10px; background: rgba(255,255,255,0.03); border-radius: 8px;">
+                                        <span style="color: var(--text-dim); font-size: 0.85rem;">₱${parseInt(val).toLocaleString()}</span>
+                                        <span style="font-weight: 700; font-size: 0.85rem;">×${qty}</span>
+                                    </div>`;
+                                }
+                            }
+                            html += '</div>';
                         }
-                        html += '</div>';
                         denomContainer.innerHTML = html;
                     } catch (e) {
                         denomContainer.innerHTML = '<p style="color: var(--text-dim); font-size: 0.85rem; text-align: center;">No denomination data</p>';

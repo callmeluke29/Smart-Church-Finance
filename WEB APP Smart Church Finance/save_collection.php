@@ -23,9 +23,12 @@ $service = $input['service'] ?? '';
 $date = $input['date'] ?? '';
 $tokes = $input['tokes'] ?? []; // Individual entries
 $offering = floatval($input['offering'] ?? 0);
-$denoms = $input['denominations'] ?? [];
 $userId = $_SESSION['user_id'] ?? null;
 $counterCheckerIds = $input['counter_checker_ids'] ?? [];
+
+$titheDenoms = $input['tithe_denominations'] ?? [];
+$offeringDenoms = $input['offering_denominations'] ?? [];
+
 $online_tithes = floatval($input['online_tithes'] ?? 0);
 $online_offering = floatval($input['online_offering'] ?? 0);
 $online_payment_ids = $input['online_payment_ids'] ?? [];
@@ -60,7 +63,10 @@ try {
 
     // 2. Prepare Data
     $counterCheckersStr = implode(',', $counterCheckerIds);
-    $denomsJson = json_encode($denoms);
+    $denomsJson = json_encode([
+        'tithes' => $titheDenoms,
+        'offering' => $offeringDenoms
+    ]);
 
     // 3. Insert Session Header
     $stmt = $conn->prepare("INSERT INTO `collection_sessions` 
